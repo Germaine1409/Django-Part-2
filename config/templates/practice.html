@@ -1,0 +1,310 @@
+
+{% extends "base.html" %}
+
+
+{% block title %}
+    Practice
+{% endblock %}
+
+
+{% block content %}
+
+<main class="container">
+
+
+    <!-- ========================================
+         PAGE HEADING
+    ========================================= -->
+
+    <div class="page-heading">
+
+        <div>
+
+            <p class="eyebrow">
+                Learn without the pressure
+            </p>
+
+            <h1>
+                Practice trading
+            </h1>
+
+            <p class="subtle">
+                A simulated workspace for learning how orders and price movements work.
+            </p>
+
+        </div>
+
+        <span class="pill">
+            Virtual funds only
+        </span>
+
+    </div>
+
+
+    <!-- ========================================
+         PRACTICE TRADING DISCLAIMER
+    ========================================= -->
+
+    <div class="notice">
+
+        This page is currently a design prototype.
+        The order form, quotes and chart are examples and do not
+        execute trades or represent live market data.
+
+    </div>
+
+
+    <!-- ========================================
+         CHART PREVIEW & PRACTICE ACCOUNT
+    ========================================= -->
+
+    <div class="grid grid-2" style="margin-top: 18px">
+
+
+        <!-- PRICE CHART PREVIEW -->
+
+        <section class="card">
+
+            <p class="eyebrow">
+                Price chart preview
+            </p>
+
+            <h2>
+                Sample market movement
+            </h2>
+
+            <div class="chart-placeholder">
+
+                <div>
+
+                    <strong>〰</strong>
+
+                    Live candlestick chart will appear here
+
+                    <br>
+
+                    <small>
+                        Connect a market-data feed to enable charting.
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRACTICE ACCOUNT SUMMARY -->
+
+        <section class="card">
+
+            <p class="eyebrow">
+                Practice account
+            </p>
+
+            <h2>
+                Virtual buying power
+            </h2>
+
+            <div class="metric">
+                $10,000.00
+            </div>
+
+            <p class="subtle">
+                Illustrative balance · not withdrawable
+            </p>
+
+
+            <!-- ACCOUNT STATISTICS -->
+
+            <div class="stat-row">
+
+                <span>
+                    Open positions
+                </span>
+
+                <b>0</b>
+
+            </div>
+
+            <div class="stat-row">
+
+                <span>
+                    Today's simulated P&amp;L
+                </span>
+
+                <b>—</b>
+
+            </div>
+
+
+            <p class="subtle">
+                Order execution will be added with server-side validation,
+                price snapshots and an auditable trade ledger.
+            </p>
+
+        </section>
+
+
+    </div>
+
+
+    <!-- ========================================
+         ORDER ENTRY & WATCHLIST
+    ========================================= -->
+
+    <div class="grid grid-2" style="margin-top: 18px">
+
+
+        <!-- PRACTICE ORDER FORM -->
+
+        <section class="card">
+
+            <h2>
+                Place a practice order
+            </h2>
+
+            <p class="subtle">
+                Order entry is a planned feature and is not active yet.
+            </p>
+
+
+            <!-- COMPANY / TICKER INPUT -->
+
+            <label for="ticker">
+                Company or ticker
+            </label>
+
+            <input
+                id="ticker"
+                placeholder="Example: AAPL"
+                disabled
+            >
+
+
+            <!-- SHARE QUANTITY INPUT -->
+
+            <label for="shares" style="margin-top: 14px">
+                Number of shares
+            </label>
+
+            <input
+                id="shares"
+                type="number"
+                min="1"
+                placeholder="0"
+                disabled
+            >
+
+
+            <!-- BUY / SELL ACTIONS -->
+
+            <div class="hero-actions">
+
+                <button disabled>
+                    Buy
+                </button>
+
+                <button class="button secondary" disabled>
+                    Sell
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- WATCHLIST PREVIEW -->
+
+        <section class="card">
+
+            <h2>
+                Watchlist preview
+            </h2>
+
+
+            <!-- APPLE -->
+
+            <div class="stat-row">
+
+                <span>
+                    Apple · AAPL
+                </span>
+
+                <span class="subtle">
+                    Quote not connected
+                </span>
+
+            </div>
+
+
+            <!-- MICROSOFT -->
+
+            <div class="stat-row">
+
+                <span>
+                    Microsoft · MSFT
+                </span>
+
+                <span class="subtle">
+                    Quote not connected
+                </span>
+
+            </div>
+
+
+            <!-- NVIDIA -->
+
+            <div class="stat-row">
+
+                <span>
+                    NVIDIA · NVDA
+                </span>
+
+                <span class="subtle">
+                    Quote not connected
+                </span>
+
+            </div>
+
+        </section>
+
+
+    </div>
+
+
+    <!-- ========================================
+         TRADING GLOSSARY
+    ========================================= -->
+
+    <h2 id="glossary" style="margin: 34px 0 14px">
+        Trading glossary
+    </h2>
+
+
+    <!-- GLOSSARY TERMS GENERATED BY DJANGO -->
+
+    <div class="grid grid-3">
+
+        {% for term,definition in glossary %}
+
+            <section class="card">
+
+                <h3>
+                    {{ term }}
+                </h3>
+
+                <p class="subtle">
+                    {{ definition }}
+                </p>
+
+            </section>
+
+        {% endfor %}
+
+    </div>
+
+
+</main>
+
+{% endblock %}

@@ -1,0 +1,129 @@
+
+{% extends "base.html" %}
+
+
+{% block title %}
+    Banking
+{% endblock %}
+
+
+{% block content %}
+
+<main class="container">
+
+    <!-- ========================================
+         PAGE HEADING
+    ========================================= -->
+
+    <div class="page-heading">
+
+        <div>
+            <p class="eyebrow">Cash management</p>
+
+            <h1>Banking</h1>
+
+            <p class="subtle">
+                A future home for linked accounts and money movement.
+            </p>
+        </div>
+
+        <span class="pill">
+            Demo interface
+        </span>
+
+    </div>
+
+
+    <!-- ========================================
+         BANKING NOTICE
+    ========================================= -->
+
+    <div class="notice">
+        No bank accounts are connected. The amounts and transfer
+        controls from the original prototype have been removed
+        because they could be mistaken for real balances or
+        working money movement.
+    </div>
+
+
+    <!-- ========================================
+         BANKING DASHBOARD CARDS
+    ========================================= -->
+
+    <div class="grid grid-2" style="margin-top: 18px">
+
+
+        <!-- Account Connections -->
+
+        <section class="card">
+
+            <p class="eyebrow">
+                Account connections
+            </p>
+
+            <h2>
+                Connect a financial institution
+            </h2>
+
+            <p class="subtle">
+                A secure third-party provider would be required
+                for account linking. CandleStick should never
+                collect bank passwords directly.
+            </p>
+
+            <button disabled>
+                Connect account · Coming later
+            </button>
+
+        </section>
+
+
+        <!-- Money Movement -->
+
+        <section class="card">
+
+            <p class="eyebrow">
+                Money movement
+            </p>
+
+            <h2>
+                Transfers and deposits
+            </h2>
+
+            <p class="subtle">
+                Real deposits and withdrawals require a regulated
+                banking or brokerage partner, identity checks,
+                compliance controls and reconciliation.
+            </p>
+
+            <button disabled>
+                Transfer funds · Coming later
+            </button>
+
+        </section>
+
+
+    </div>
+
+
+    <!-- ========================================
+         ACCOUNT ACTIVITY
+    ========================================= -->
+
+    <section class="card" style="margin-top: 18px">
+
+        <h2>
+            Planned account activity
+        </h2>
+
+        <p class="subtle">
+            Once an approved integration is connected, account
+            activity will show the institution, transaction date,
+            amount and status.
+        </p>
+
+    </section>
+
+</main>
+
+{% endblock %}

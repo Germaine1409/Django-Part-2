@@ -1,0 +1,273 @@
+
+{% extends "base.html" %}
+
+
+{% block title %}
+    Home
+{% endblock %}
+
+
+{% block content %}
+
+<main class="container">
+
+
+    <!-- ========================================
+         HERO SECTION
+    ========================================= -->
+
+    <section class="hero">
+
+        <p class="eyebrow">
+            Your market companion
+        </p>
+
+        <h2>
+            Find your light in the market.
+        </h2>
+
+        <p>
+            Learn the language of investing, practice your strategy
+            with virtual money, and keep your financial picture
+            organized in one place.
+        </p>
+
+
+        <!-- Hero Actions -->
+
+        <div class="hero-actions">
+
+            <a
+                class="button"
+                href="{% url 'practice' %}"
+            >
+                Explore practice trading
+            </a>
+
+            <a
+                class="button secondary"
+                href="{% url 'news' %}"
+            >
+                Read market news
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================
+         USER DASHBOARD OVERVIEW
+    ========================================= -->
+
+    <div class="page-heading" style="margin-top: 34px">
+
+        <div>
+
+            <p class="eyebrow">
+                Your overview
+            </p>
+
+            <h1>
+                Good to see you, {{ user.username }}.
+            </h1>
+
+            <p class="subtle">
+                A clear view of your learning and investing workspace.
+            </p>
+
+        </div>
+
+        <span class="pill">
+            Practice environment
+        </span>
+
+    </div>
+
+
+    <!-- ========================================
+         DASHBOARD SUMMARY CARDS
+    ========================================= -->
+
+    <div class="grid grid-3">
+
+
+        <!-- Practice Cash -->
+
+        <section class="card">
+
+            <span class="metric-label">
+                Practice cash
+            </span>
+
+            <div class="metric">
+                $10,000.00
+            </div>
+
+            <p class="subtle">
+                Illustrative starting balance
+            </p>
+
+            <a href="{% url 'practice' %}">
+                Open simulator →
+            </a>
+
+        </section>
+
+
+        <!-- Portfolio -->
+
+        <section class="card">
+
+            <span class="metric-label">
+                Portfolio
+            </span>
+
+            <div class="metric">
+                —
+            </div>
+
+            <p class="subtle">
+                Your holdings will appear here once portfolio
+                tracking is connected.
+            </p>
+
+            <a href="{% url 'portfolio' %}">
+                View portfolio →
+            </a>
+
+        </section>
+
+
+        <!-- Market Updates -->
+
+        <section class="card">
+
+            <span class="metric-label">
+                Market updates
+            </span>
+
+            <div class="metric">
+                Explore
+            </div>
+
+            <p class="subtle">
+                Browse headlines and learn what moves markets.
+            </p>
+
+            <a href="{% url 'news' %}">
+                Visit news →
+            </a>
+
+        </section>
+
+
+    </div>
+
+
+    <!-- ========================================
+         MARKET SNAPSHOT & LEARNING SECTION
+    ========================================= -->
+
+    <div class="grid grid-2" style="margin-top: 18px">
+
+
+        <!-- Market Snapshot -->
+
+        <section class="card">
+
+            <p class="eyebrow">
+                Market snapshot
+            </p>
+
+            <h2>
+                Keep an eye on the bigger picture
+            </h2>
+
+
+            <!-- Market Data Notice -->
+
+            <div class="notice">
+                Market figures are not connected yet.
+                Live quotes will be added after a market-data
+                provider is selected.
+            </div>
+
+
+            <!-- Market Index Information -->
+
+            <div class="stat-row">
+
+                <span>
+                    S&amp;P 500
+                </span>
+
+                <span class="subtle">
+                    Awaiting live data
+                </span>
+
+            </div>
+
+
+            <div class="stat-row">
+
+                <span>
+                    Nasdaq
+                </span>
+
+                <span class="subtle">
+                    Awaiting live data
+                </span>
+
+            </div>
+
+
+            <div class="stat-row">
+
+                <span>
+                    Dow Jones
+                </span>
+
+                <span class="subtle">
+                    Awaiting live data
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- Build Your Knowledge -->
+
+        <section class="card">
+
+            <p class="eyebrow">
+                Build your knowledge
+            </p>
+
+            <h2>
+                Small lessons. Better decisions.
+            </h2>
+
+            <p class="subtle">
+                Start with the fundamentals, then explore
+                technical analysis concepts such as market
+                structure, liquidity, order blocks and
+                fair value gaps.
+            </p>
+
+            <a
+                class="button secondary"
+                href="{% url 'practice' %}#glossary"
+            >
+                Explore the glossary
+            </a>
+
+        </section>
+
+
+    </div>
+
+</main>
+
+{% endblock %}

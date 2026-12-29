@@ -1,0 +1,64 @@
+
+{% extends "base.html" %}
+
+
+{% block title %}
+    Logged out
+{% endblock %}
+
+
+{% block content %}
+
+<main class="auth-shell">
+
+    <section class="auth-card">
+
+
+        <!-- ========================================
+             CANDLESTICK BRAND / LOGO
+        ========================================= -->
+
+        <span class="brand brand-static">
+
+            <span class="brand-word">
+                CandleSt<span class="brand-i">i<span class="brand-flame" aria-hidden="true"></span></span>ck
+            </span>
+
+        </span>
+
+
+        <!-- ========================================
+             LOGOUT MESSAGE
+        ========================================= -->
+
+        <p class="eyebrow" style="margin-top: 24px">
+            Session ended
+        </p>
+
+        <h1>
+            You're logged out.
+        </h1>
+
+        <p>
+            Your CandleStick session has ended.
+            Come back whenever you're ready.
+        </p>
+
+
+        <!-- ========================================
+             LOGIN ACTION
+        ========================================= -->
+
+        <a
+            class="button"
+            href="{% url 'login' %}"
+        >
+            Log in again
+        </a>
+
+
+    </section>
+
+</main>
+
+{% endblock %}

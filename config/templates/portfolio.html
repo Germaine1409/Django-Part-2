@@ -1,0 +1,191 @@
+
+{% extends "base.html" %}
+
+
+{% block title %}
+    Portfolio
+{% endblock %}
+
+
+{% block content %}
+
+<main class="container">
+
+
+    <!-- ========================================
+         PAGE HEADING
+    ========================================= -->
+
+    <div class="page-heading">
+
+        <div>
+
+            <p class="eyebrow">
+                Your investments
+            </p>
+
+            <h1>
+                Portfolio
+            </h1>
+
+            <p class="subtle">
+                Understand what you own and how it is performing.
+            </p>
+
+        </div>
+
+        <span class="pill">
+            Portfolio tracking planned
+        </span>
+
+    </div>
+
+
+    <!-- ========================================
+         PORTFOLIO DISCLAIMER
+    ========================================= -->
+
+    <div class="notice">
+
+        The balances and charts in this prototype are not connected
+        to a brokerage or live market feed. No real assets are held
+        or tracked.
+
+    </div>
+
+
+    <!-- ========================================
+         PORTFOLIO SUMMARY METRICS
+    ========================================= -->
+
+    <div class="grid grid-3" style="margin-top: 18px">
+
+
+        <!-- TOTAL PORTFOLIO VALUE -->
+
+        <section class="card">
+
+            <span class="metric-label">
+                Total portfolio value
+            </span>
+
+            <div class="metric">
+                —
+            </div>
+
+            <p class="subtle">
+                Awaiting portfolio data
+            </p>
+
+        </section>
+
+
+        <!-- TODAY'S CHANGE -->
+
+        <section class="card">
+
+            <span class="metric-label">
+                Today's change
+            </span>
+
+            <div class="metric">
+                —
+            </div>
+
+            <p class="subtle">
+                Awaiting market prices
+            </p>
+
+        </section>
+
+
+        <!-- AVAILABLE CASH -->
+
+        <section class="card">
+
+            <span class="metric-label">
+                Cash available
+            </span>
+
+            <div class="metric">
+                —
+            </div>
+
+            <p class="subtle">
+                Separate from practice cash
+            </p>
+
+        </section>
+
+
+    </div>
+
+
+    <!-- ========================================
+         PORTFOLIO HOLDINGS TABLE
+    ========================================= -->
+
+    <section class="card" style="margin-top: 18px">
+
+        <h2>
+            Holdings
+        </h2>
+
+        <div class="table-wrap">
+
+            <table class="data-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Asset</th>
+                        <th>Shares</th>
+                        <th>Average cost</th>
+                        <th>Current value</th>
+                        <th>Gain / loss</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td colspan="5" class="subtle">
+                            No portfolio holdings yet.
+                            Connect the portfolio data model before displaying positions.
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================
+         PORTFOLIO ALLOCATION
+    ========================================= -->
+
+    <section class="card" style="margin-top: 18px">
+
+        <h2>
+            Portfolio allocation
+        </h2>
+
+        <div class="chart-placeholder">
+
+            Asset allocation visualization will appear when holdings are available.
+
+        </div>
+
+    </section>
+
+
+</main>
+
+{% endblock %}

@@ -1,0 +1,250 @@
+
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+
+<head>
+
+    <!-- ========================================
+         DOCUMENT SETTINGS
+    ========================================= -->
+
+    <meta charset="utf-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="theme-color" content="#171512">
+
+    <title>
+        {% block title %}
+            CandleStick
+        {% endblock %} · CandleStick
+    </title>
+
+
+    <!-- ========================================
+         FONT IMPORTS
+    ========================================= -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- ========================================
+         MAIN STYLESHEET
+    ========================================= -->
+
+    <link
+        rel="stylesheet"
+        href="{% static 'config/css/site.css' %}"
+    >
+
+
+    <!-- Additional Page-Specific Head Content -->
+
+    {% block extra_head %}
+    {% endblock %}
+
+</head>
+
+
+<body>
+
+
+    <!-- ========================================
+         MAIN NAVIGATION
+         Only visible to authenticated users
+    ========================================= -->
+
+    {% if user.is_authenticated %}
+
+    <header class="site-header">
+
+        <nav class="nav-wrap" aria-label="Main navigation">
+
+
+            <!-- CandleStick Brand / Logo -->
+
+            <a class="brand" href="{% url 'home' %}">
+
+                <span class="brand-word">
+                    CandleSt<span class="brand-i">I<span class="brand-flame" aria-hidden="true"></span></span>ck
+                </span>
+
+            </a>
+
+
+            <!-- Navigation Links -->
+
+            <div class="nav-links">
+
+                <!-- Home -->
+
+                <a
+                    href="{% url 'home' %}"
+                    {% if request.resolver_match.url_name == 'home' %}
+                        aria-current="page"
+                    {% endif %}
+                >
+                    Home
+                </a>
+
+
+                <!-- Practice -->
+
+                <a
+                    href="{% url 'practice' %}"
+                    {% if request.resolver_match.url_name == 'practice' %}
+                        aria-current="page"
+                    {% endif %}
+                >
+                    Practice
+                </a>
+
+
+                <!-- News -->
+
+                <a
+                    href="{% url 'news' %}"
+                    {% if request.resolver_match.url_name == 'news' %}
+                        aria-current="page"
+                    {% endif %}
+                >
+                    News
+                </a>
+
+
+                <!-- Portfolio -->
+
+                <a
+                    href="{% url 'portfolio' %}"
+                    {% if request.resolver_match.url_name == 'portfolio' %}
+                        aria-current="page"
+                    {% endif %}
+                >
+                    Portfolio
+                </a>
+
+
+                <!-- Banking -->
+
+                <a
+                    href="{% url 'banking' %}"
+                    {% if request.resolver_match.url_name == 'banking' %}
+                        aria-current="page"
+                    {% endif %}
+                >
+                    Banking
+                </a>
+
+
+                <!-- Admin (Staff Only) -->
+
+                {% if user.is_staff %}
+
+                <a
+                    href="{% url 'adminpanel' %}"
+                    {% if request.resolver_match.url_name == 'adminpanel' %}
+                        aria-current="page"
+                    {% endif %}
+                >
+                    Admin
+                </a>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- User Account Actions -->
+
+            <div class="nav-actions">
+
+                <span class="subtle" style="font-size: 12px">
+                    {{ user.username }}
+                </span>
+
+
+                <!-- Logout Form -->
+
+                <form
+                    method="post"
+                    action="{% url 'logout' %}"
+                >
+
+                    {% csrf_token %}
+
+                    <button type="submit">
+                        Log out
+                    </button>
+
+                </form>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    {% endif %}
+
+
+    <!-- ========================================
+         DJANGO MESSAGES
+         Displays notifications and alerts
+    ========================================= -->
+
+    {% if messages %}
+
+    <div class="container" style="padding-bottom: 0">
+
+        {% for message in messages %}
+
+        <div class="notice">
+            {{ message }}
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- ========================================
+         MAIN PAGE CONTENT
+         Individual templates insert content here
+    ========================================= -->
+
+    {% block content %}
+    {% endblock %}
+
+
+    <!-- ========================================
+         FOOTER
+    ========================================= -->
+
+    <footer class="footer">
+
+        CandleStick · Find your light in the market.
+
+        <span>
+            Educational platform · Not investment advice.
+        </span>
+
+    </footer>
+
+
+</body>
+</html>

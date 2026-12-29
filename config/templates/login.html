@@ -1,0 +1,81 @@
+
+{% extends "base.html" %}
+
+
+{% block title %}
+    Log in
+{% endblock %}
+
+
+{% block content %}
+
+<main class="auth-shell">
+
+    <section class="auth-card">
+
+
+        <!-- ========================================
+             CANDLESTICK BRAND / LOGO
+        ========================================= -->
+
+        <a class="brand" href="{% url 'login' %}">
+
+            <span class="brand-word">
+                CandleSt<span class="brand-i">i<span class="brand-flame" aria-hidden="true"></span></span>ck
+            </span>
+
+        </a>
+
+
+        <!-- ========================================
+             LOGIN PAGE INTRODUCTION
+        ========================================= -->
+
+        <p class="eyebrow" style="margin-top: 26px">
+            Welcome back
+        </p>
+
+        <h1>
+            Step back into the market.
+        </h1>
+
+        <p>
+            Log in to continue learning and managing your workspace.
+        </p>
+
+
+        <!-- ========================================
+             LOGIN FORM
+        ========================================= -->
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button
+                type="submit"
+                style="width: 100%; margin-top: 12px"
+            >
+                Log in
+            </button>
+
+        </form>
+
+
+        <!-- ========================================
+             SIGNUP LINK
+        ========================================= -->
+
+        <p>
+            New to CandleStick?
+            <a href="{% url 'signup' %}">Create an account</a>
+        </p>
+
+
+    </section>
+
+</main>
+
+{% endblock %}

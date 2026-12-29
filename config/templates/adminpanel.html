@@ -1,0 +1,104 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+    Admin
+{% endblock %}
+
+
+{% block content %}
+
+<main class="container">
+
+    <!-- ========================================
+         PAGE HEADING
+    ========================================= -->
+
+    <div class="page-heading">
+
+        <div>
+            <p class="eyebrow">Platform controls</p>
+
+            <h1>Administration</h1>
+
+            <p class="subtle">
+                Restricted tools for authorized staff.
+            </p>
+        </div>
+
+        <span class="pill">
+            Staff access
+        </span>
+
+    </div>
+
+
+    <!-- ========================================
+         ADMINISTRATION NOTICE
+    ========================================= -->
+
+    <div class="notice">
+        This is an initial admin landing page.
+        User management and platform analytics should
+        be implemented with audited, permission-checked
+        workflows.
+    </div>
+
+
+    <!-- ========================================
+         ADMINISTRATION DASHBOARD CARDS
+    ========================================= -->
+
+    <div class="grid grid-3" style="margin-top: 18px">
+
+
+        <!-- User Administration -->
+
+        <section class="card">
+
+            <h2>User administration</h2>
+
+            <p class="subtle">
+                Manage users, account status and staff permissions.
+            </p>
+
+            <a href="/admin/">
+                Open Django admin →
+            </a>
+
+        </section>
+
+
+        <!-- Platform Monitoring -->
+
+        <section class="card">
+
+            <h2>Platform monitoring</h2>
+
+            <p class="subtle">
+                Planned: registration metrics, service health
+                and audit activity.
+            </p>
+
+        </section>
+
+
+        <!-- Market Integrations -->
+
+        <section class="card">
+
+            <h2>Market integrations</h2>
+
+            <p class="subtle">
+                Planned: data-provider status, API usage
+                and error monitoring.
+            </p>
+
+        </section>
+
+
+    </div>
+
+</main>
+
+{% endblock %}
