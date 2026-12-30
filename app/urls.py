@@ -20,8 +20,10 @@ urlpatterns = [
     path("signup/", views.signup, name="signup"),
     path("practice/", login_required(views.practice), name="practice"),
     path("admin-panel/", views.adminpanel, name="adminpanel"),
-    page("", "home"),
+    path("", login_required(views.home), name="home"),
     page("news/", "news"),
     page("portfolio/", "portfolio"),
     page("banking/", "banking"),
+    path("companies/", views.company_profile_view, name="company_profiles"),
+    path("company-filings/<str:ticker>/", views.company_filings_view, name="company_filings"),
 ]

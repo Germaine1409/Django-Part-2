@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+
+{% block title %}Company profiles{% endblock %}
+
+{% block content %}
+<main class="container">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">Public markets · Company research</p>
+            <h1>Company profiles</h1>
+            <p class="subtle">Explore market performance, SEC financials, and company filings.</p>
+        </div>
+        <span class="pill">Market data · SEC EDGAR</span>
+    </div>
+
+    <section class="card company-search">
+        <form method="get" action="{% url 'company_profiles' %}">
+            <label for="company-ticker">Company ticker</label>
+            <div class="company-search-row">
+                <input
+                    id="company-ticker"
+                    name="ticker"
+                    type="search"
+                    value="{{ ticker }}"
+                    placeholder="Try AAPL, MSFT, or NVDA"
+                    maxlength="10"
+                    pattern="[A-Za-z0-9.-]{1,10}"
+                    autocomplete="off"
+                    required
+                >
+                <button type="submit">View profile</button>
+            </div>
+            {% if ticker_error %}<p class="company-error" role="alert">{{ ticker_error }}</p>{% endif %}
+        </form>
+        {% if not searched %}
+            <p class="subtle company-suggestions">
+                Popular symbols:
+                <a href="{% url 'company_profiles' %}?ticker=AAPL">AAPL</a>
+                <a href="{% url 'company_profiles' %}?ticker=MSFT">MSFT</a>
+                <a href="{% url 'company_profiles' %}?ticker=NVDA">NVDA</a>
+            </p>
+        {% endif %}
+    </section>
+
+    {% if searched and not ticker_error %}
+        <section class="company-identity card">
+            <div class="company-monogram" aria-hidden="true">{{ ticker|slice:":1" }}</div>
+            <div>
+                <p class="eyebrow">{{ ticker }} · Public company</p>
+                <h2>{% if market_data %}{{ market_data.name }}{% else %}{{ ticker }}{% endif %}</h2>
+                {% if market_data %}
+                    <p class="subtle">
+                        {% if market_data.sector %}{{ market_data.sector }}{% endif %}
+                        {% if market_data.industry %}{% if market_data.sector %} · {% endif %}{{ market_data.industry }}{% endif %}
+                        {% if market_data.exchange %}{% if market_data.sector or market_data.industry %} · {% endif %}{{ market_data.exchange }}{% endif %}
+                    </p>
+                {% endif %}
+            </div>
+        </section>
+
+        <section class="company-section">
+            <div class="company-section-heading">
+                <div>
+                    <p class="eyebrow">Market data · External market API</p>
+                    <h2>Market snapshot</h2>
+                </div>
+                <span class="subtle">Latest available quote</span>
+            </div>
+            {% if market_error %}
+                <div class="notice" role="status">{{ market_error }}</div>
+            {% elif market_data %}
+                <div class="grid grid-3">
+                    <article class="card company-metric">
+                        <span class="metric-label">Current price</span>
+                        <strong class="metric">{{ market_display.price }}</strong>
+                        <span class="subtle">Per share</span>
+                    </article>
+                    <article class="card company-metric">
+                        <span class="metric-label">Market cap</span>
+                        <strong class="metric">{{ market_display.market_cap }}</strong>
+                        <span class="subtle">Market capitalization</span>
+                    </article>
+                    <article class="card company-metric">
+                        <span class="metric-label">Daily change</span>
+                        <strong class="metric {{ market_display.change_class }}">{{ market_display.change }}</strong>
+                        <span class="{{ market_display.change_class }}">{{ market_display.change_percent }} today</span>
+                    </article>
+                </div>
+            {% endif %}
+        </section>
+
+        <section class="company-section">
+            <div class="company-section-heading">
+                <div>
+                    <p class="eyebrow">SEC Company Facts</p>
+                    <h2>Financial performance</h2>
+                </div>
+                {% if financial_year %}<span class="subtle">Latest annual report · FY {{ financial_year }}</span>{% endif %}
+            </div>
+            {% if financial_error %}
+                <div class="notice" role="status">{{ financial_error }}</div>
+            {% elif financials %}
+                <div class="grid grid-4">
+                    <article class="card company-metric">
+                        <span class="metric-label">Revenue</span>
+                        <strong class="metric">{{ financial_display.revenue }}</strong>
+                    </article>
+                    <article class="card company-metric">
+                        <span class="metric-label">Net income</span>
+                        <strong class="metric">{{ financial_display.net_income }}</strong>
+                    </article>
+                    <article class="card company-metric">
+                        <span class="metric-label">Total assets</span>
+                        <strong class="metric">{{ financial_display.assets }}</strong>
+                    </article>
+                    <article class="card company-metric">
+                        <span class="metric-label">EPS</span>
+                        <strong class="metric">{{ financial_display.eps }}</strong>
+                    </article>
+                </div>
+            {% else %}
+                <div class="notice" role="status">No annual financial facts were available for this company.</div>
+            {% endif %}
+        </section>
+
+        <section class="company-section">
+            <div class="company-section-heading">
+                <div>
+                    <p class="eyebrow">Market API + SEC data</p>
+                    <h2>Historical performance</h2>
+                </div>
+                <span class="subtle">Weekly candlesticks · 1 year</span>
+            </div>
+            <article class="card company-chart-card">
+                {% if market_error %}
+                    <div class="chart-placeholder">Historical prices are unavailable right now.</div>
+                {% elif market_data.chart %}
+                    <div class="company-chart-wrap">
+                        <svg class="company-chart" viewBox="0 0 760 220" role="img" aria-label="{{ ticker }} weekly candlestick stock chart">
+                            <line x1="0" y1="55" x2="760" y2="55" class="chart-gridline"></line>
+                            <line x1="0" y1="110" x2="760" y2="110" class="chart-gridline"></line>
+                            <line x1="0" y1="165" x2="760" y2="165" class="chart-gridline"></line>
+                            {% for candle in chart_candles %}
+                                <g class="candlestick candlestick-{{ candle.direction }}">
+                                    <line
+                                        x1="{{ candle.center_x }}"
+                                        y1="{{ candle.wick_top }}"
+                                        x2="{{ candle.center_x }}"
+                                        y2="{{ candle.wick_bottom }}"
+                                        class="candlestick-wick"
+                                    ></line>
+                                    <rect
+                                        x="{{ candle.x }}"
+                                        y="{{ candle.body_y }}"
+                                        width="{{ candle.width }}"
+                                        height="{{ candle.body_height }}"
+                                        class="candlestick-body"
+                                    ></rect>
+                                </g>
+                            {% endfor %}
+                        </svg>
+                    </div>
+                    <div class="company-chart-caption">
+                        <span>{{ chart_summary.first_date }}</span>
+                        <strong>{{ chart_summary.last_close }} latest close</strong>
+                        <span>{{ chart_summary.last_date }}</span>
+                    </div>
+                {% else %}
+                    <div class="chart-placeholder">No historical stock prices are available for this ticker.</div>
+                {% endif %}
+            </article>
+
+            {% if annual_financials %}
+                <article class="card company-financial-trend">
+                    <h3>Annual financial trends</h3>
+                    <div class="table-wrap">
+                        <table class="data-table company-financial-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Fiscal year</th>
+                                    <th scope="col">Revenue</th>
+                                    <th scope="col">Net income</th>
+                                    <th scope="col">Total assets</th>
+                                    <th scope="col">EPS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for year in annual_financials %}
+                                    <tr>
+                                        <th scope="row">{{ year.year }}</th>
+                                        <td>{{ year.revenue_display }}</td>
+                                        <td>{{ year.net_income_display }}</td>
+                                        <td>{{ year.assets_display }}</td>
+                                        <td>{{ year.eps_display }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            {% endif %}
+        </section>
+
+        <section class="company-section">
+            <div class="company-section-heading">
+                <div>
+                    <p class="eyebrow">SEC Company Submissions</p>
+                    <h2>Latest filings</h2>
+                </div>
+                <span class="subtle">10-K · 10-Q · 8-K</span>
+            </div>
+            {% if filings_error %}
+                <div class="notice" role="status">{{ filings_error }}</div>
+            {% elif filings %}
+                <article class="card">
+                    <div class="company-filings-list">
+                        {% for filing in filings %}
+                            <a class="company-filing" href="{{ filing.url }}" target="_blank" rel="noopener noreferrer">
+                                <span class="filing-form">{{ filing.form }}</span>
+                                <span class="filing-description">
+                                    <strong>
+                                        {% if filing.form == "10-K" %}Annual report
+                                        {% elif filing.form == "10-Q" %}Quarterly report
+                                        {% else %}Current report / announcement{% endif %}
+                                    </strong>
+                                    <small>Filed {{ filing.filing_date }}</small>
+                                </span>
+                                <span class="filing-open" aria-label="Opens SEC filing in a new tab">↗</span>
+                            </a>
+                        {% endfor %}
+                    </div>
+                </article>
+            {% else %}
+                <div class="notice" role="status">No recent 10-K, 10-Q, or 8-K filings were found.</div>
+            {% endif %}
+        </section>
+    {% endif %}
+</main>
+{% endblock %}

@@ -32,6 +32,35 @@
             organized in one place.
         </p>
 
+        <form class="home-company-search" method="get" action="{% url 'company_profiles' %}">
+            <label for="home-company-ticker">Search public companies</label>
+            <div class="home-company-search-row">
+                <input
+                    id="home-company-ticker"
+                    name="ticker"
+                    type="search"
+                    list="public-company-options"
+                    placeholder="Type a company name or ticker, e.g. Apple or AAPL"
+                    maxlength="10"
+                    pattern="[A-Za-z0-9.-]{1,10}"
+                    autocomplete="off"
+                    required
+                >
+                <datalist id="public-company-options">
+                    <option value="AAPL" label="Apple Inc."></option>
+                    <option value="MSFT" label="Microsoft Corporation"></option>
+                    <option value="NVDA" label="NVIDIA Corporation"></option>
+                    <option value="AMZN" label="Amazon.com, Inc."></option>
+                    <option value="GOOGL" label="Alphabet Inc."></option>
+                    <option value="META" label="Meta Platforms, Inc."></option>
+                    <option value="TSLA" label="Tesla, Inc."></option>
+                    <option value="JPM" label="JPMorgan Chase &amp; Co."></option>
+                    <option value="WMT" label="Walmart Inc."></option>
+                    <option value="AMD" label="Advanced Micro Devices, Inc."></option>
+                </datalist>
+                <button type="submit">View profile</button>
+            </div>
+        </form>
 
         <!-- Hero Actions -->
 
@@ -177,62 +206,43 @@
         <section class="card">
 
             <p class="eyebrow">
-                Market snapshot
+                Market watchlist
             </p>
 
             <h2>
-                Keep an eye on the bigger picture
+                Market watchlist preview
             </h2>
 
 
-            <!-- Market Data Notice -->
+            <p class="subtle market-data-caption">
+                Latest available quotes · Select a company to open its profile
+            </p>
 
-            <div class="notice">
-                Market figures are not connected yet.
-                Live quotes will be added after a market-data
-                provider is selected.
-            </div>
-
-
-            <!-- Market Index Information -->
-
-            <div class="stat-row">
-
-                <span>
-                    S&amp;P 500
-                </span>
-
-                <span class="subtle">
-                    Awaiting live data
-                </span>
-
-            </div>
-
-
-            <div class="stat-row">
-
-                <span>
-                    Nasdaq
-                </span>
-
-                <span class="subtle">
-                    Awaiting live data
-                </span>
-
-            </div>
-
-
-            <div class="stat-row">
-
-                <span>
-                    Dow Jones
-                </span>
-
-                <span class="subtle">
-                    Awaiting live data
-                </span>
-
-            </div>
+            {% for company in market_watchlist %}
+                <a
+                    class="stat-row market-watchlist-item"
+                    href="{% url 'company_profiles' %}?ticker={{ company.ticker|urlencode }}"
+                    aria-label="View {{ company.name }} ({{ company.ticker }}) profile"
+                >
+                    <span class="market-watchlist-company">
+                        <strong>{{ company.name }}</strong>
+                        <small>{{ company.ticker }}</small>
+                    </span>
+                    {% if company.error %}
+                        <span class="subtle">{{ company.error }}</span>
+                    {% else %}
+                        <span class="market-watchlist-quote">
+                            <strong>{{ company.price_display }}</strong>
+                            <span class="{{ company.change_class }}">
+                                {{ company.change_display }} ({{ company.percent_display }})
+                            </span>
+                        </span>
+                    {% endif %}
+                    <span class="market-watchlist-arrow" aria-hidden="true">↗</span>
+                </a>
+            {% empty %}
+                <div class="notice">Market watchlist quotes are unavailable right now.</div>
+            {% endfor %}
 
         </section>
 

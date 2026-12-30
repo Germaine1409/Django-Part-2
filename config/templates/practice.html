@@ -47,9 +47,8 @@
 
     <div class="notice">
 
-        This page is currently a design prototype.
-        The order form, quotes and chart are examples and do not
-        execute trades or represent live market data.
+        Practice orders and the chart are not active. Watchlist quotes use
+        external market data, may be delayed, and do not execute trades.
 
     </div>
 
@@ -223,49 +222,31 @@
             </h2>
 
 
-            <!-- APPLE -->
-
-            <div class="stat-row">
-
-                <span>
-                    Apple · AAPL
-                </span>
-
-                <span class="subtle">
-                    Quote not connected
-                </span>
-
-            </div>
-
-
-            <!-- MICROSOFT -->
-
-            <div class="stat-row">
-
-                <span>
-                    Microsoft · MSFT
-                </span>
-
-                <span class="subtle">
-                    Quote not connected
-                </span>
-
-            </div>
-
-
-            <!-- NVIDIA -->
-
-            <div class="stat-row">
-
-                <span>
-                    NVIDIA · NVDA
-                </span>
-
-                <span class="subtle">
-                    Quote not connected
-                </span>
-
-            </div>
+            {% for company in market_watchlist %}
+                <a
+                    class="stat-row market-watchlist-item"
+                    href="{% url 'company_profiles' %}?ticker={{ company.ticker|urlencode }}"
+                    aria-label="View {{ company.name }} ({{ company.ticker }}) profile"
+                >
+                    <span class="market-watchlist-company">
+                        <strong>{{ company.name }}</strong>
+                        <small>{{ company.ticker }}</small>
+                    </span>
+                    {% if company.error %}
+                        <span class="subtle">{{ company.error }}</span>
+                    {% else %}
+                        <span class="market-watchlist-quote">
+                            <strong>{{ company.price_display }}</strong>
+                            <span class="{{ company.change_class }}">
+                                {{ company.change_display }} ({{ company.percent_display }})
+                            </span>
+                        </span>
+                    {% endif %}
+                    <span class="market-watchlist-arrow" aria-hidden="true">↗</span>
+                </a>
+            {% empty %}
+                <p class="subtle">Watchlist quotes are unavailable right now.</p>
+            {% endfor %}
 
         </section>
 
